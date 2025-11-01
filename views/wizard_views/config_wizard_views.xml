@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_config_wizard_form" model="ir.ui.view">
+        <field name="name">fbr.config.wizard.form</field>
+        <field name="model">fbr.config.wizard</field>
+        <field name="arch" type="xml">
+            <form string="FBR DI Configuration" create="false" edit="true">
+                <sheet>
+                    <group string="Company">
+                        <field name="company_id" required="1"/>
+                        <field name="environment" widget="radio" required="1"/>
+                    </group>
+
+                    <group string="Identity">
+                        <field name="company_ntn"/>
+                        <field name="company_province_id"/>
+                        <field name="company_street"/>
+                        <field name="company_city"/>
+                    </group>
+
+                    <group string="API Tokens">
+                        <field name="sandbox_token" password="True"/>
+                        <field name="production_token" password="True"/>
+                    </group>
+
+                    <group string="Options">
+                        <field name="enable_logging"/>
+                        <field name="auto_submit_invoices"/>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button name="action_test_connection" type="object" string="Test Connection" class="btn-secondary"/>
+                    <button name="action_save_config" type="object" string="Save Configuration" class="btn-primary"/>
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

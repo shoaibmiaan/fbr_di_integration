@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- Wizard form -->
+  <record id="view_fbr_reference_param_wizard_form" model="ir.ui.view">
+    <field name="name">fbr.reference.param.wizard.form</field>
+    <field name="model">fbr.reference.param.wizard</field>
+    <field name="arch" type="xml">
+      <form string="FBR Reference Sync" create="false" edit="false">
+        <sheet>
+          <group>
+            <field name="data_type" required="1"/>
+          </group>
+
+          <!-- HS_UOM -->
+          <group modifiers="{'invisible': [['data_type','!=','hs_uom_mappings']]}">
+            <field name="hs_code" placeholder="e.g. 5904.9000"/>
+            <field name="annexure_id"/>
+          </group>
+
+          <!-- SRO Schedules -->
+          <group modifiers="{'invisible': [['data_type','!=','sro_schedules']]}">
+            <field name="rate_id"/>
+            <field name="date" placeholder="DD-Mon-YYYY (e.g. 04-Feb-2024)"/>
+            <field name="origination_supplier_csv"/>
+          </group>
+
+          <!-- SRO Items -->
+          <group modifiers="{'invisible': [['data_type','!=','sro_items']]}">
+            <field name="sro_id"/>
+            <field name="date" placeholder="YYYY-MM-DD"/>
+          </group>
+
+          <!-- STATL -->
+          <group modifiers="{'invisible': [['data_type','!=','statl']]}">
+            <field name="regno" placeholder="7-digit NTN or 13-digit CNIC"/>
+            <field name="date" placeholder="YYYY-MM-DD"/>
+          </group>
+
+          <!-- Registration Type -->
+          <group modifiers="{'invisible': [['data_type','!=','registration_type']]}">
+            <field name="registration_no" placeholder="0788762"/>
+          </group>
+
+          <!-- SaleType→Rate -->
+          <group modifiers="{'invisible': [['data_type','!=','sale_type_rates']]}">
+            <field name="date" placeholder="DD-Mon-YYYY (optional)"/>
+            <field name="trans_type_id"/>
+            <field name="origination_supplier_csv"/>
+          </group>
+        </sheet>
+
+        <footer>
+          <button string="Run Sync" type="object" name="action_run" class="btn-primary"/>
+          <button string="Close" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <!-- Existing action (kept) -->
+  <record id="action_fbr_reference_param_wizard" model="ir.actions.act_window">
+    <field name="name">FBR Reference Sync</field>
+    <field name="res_model">fbr.reference.param.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+    <field name="view_id" ref="view_fbr_reference_param_wizard_form"/>
+  </record>
+
+  <!-- NEW: alias action to satisfy menus.xml action="action_fbr_reference_sync" -->
+  <record id="action_fbr_reference_sync" model="ir.actions.act_window">
+    <field name="name">Reference Sync (with Params)</field>
+    <field name="res_model">fbr.reference.param.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+    <field name="view_id" ref="view_fbr_reference_param_wizard_form"/>
+  </record>
+
+  <!-- No menuitem here on purpose -->
+</odoo>

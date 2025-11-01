@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Mark as noupdate so upgrades won't overwrite user changes -->
+  <data noupdate="1">
+    <!-- Create a baseline config for the main company with only safe defaults -->
+    <record id="default_fbr_config" model="fbr.config">
+      <field name="company_id" ref="base.main_company"/>
+      <field name="active">1</field>
+      <field name="environment">sandbox</field>
+      <field name="enable_logging">1</field>
+      <field name="auto_submit_invoices">0</field>
+      <!-- DO NOT set company_ntn / address / city here -->
+    </record>
+  </data>
+</odoo>

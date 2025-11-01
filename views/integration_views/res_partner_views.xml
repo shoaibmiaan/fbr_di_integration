@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Res Partner form inherit: FBR fields -->
+  <record id="view_partner_form_inherit_fbr" model="ir.ui.view">
+    <field name="name">res.partner.form.inherit.fbr</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="FBR DI">
+          <group string="FBR Registration">
+            <field name="fbr_ntn_cnic" placeholder="e.g. 1234567 or 1234567890123"/>
+            <field name="fbr_registration_type"/>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

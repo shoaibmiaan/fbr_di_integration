@@ -1,0 +1,77 @@
+<odoo>
+    <template id="report_fbr_compliance">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <h2>FBR Compliance Report</h2>
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <strong>Company:</strong> <span t-field="company_id.name"/><br/>
+                            <strong>Period:</strong> <span t-field="date_from"/> to <span t-field="date_to"/>
+                        </div>
+                        <div class="col-6 text-right">
+                            <strong>NTN:</strong> <span t-field="company_id.fbr_ntn"/><br/>
+                            <strong>Generated On:</strong> <span t-field="datetime.datetime.now()"/>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Invoice Number</th>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>FBR Status</th>
+                                <th>FBR Invoice ID</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="invoices" t-as="invoice">
+                                <td><span t-field="invoice.name"/></td>
+                                <td><span t-field="invoice.invoice_date"/></td>
+                                <td><span t-field="invoice.partner_id.name"/></td>
+                                <td class="text-right"><span t-field="invoice.amount_total"/></td>
+                                <td>
+                                    <span t-field="invoice.fbr_submission_status"/>
+                                </td>
+                                <td><span t-field="invoice.fbr_invoice_id"/></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3"><strong>Total</strong></td>
+                                <td class="text-right"><strong t-field="total_amount"/></td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h4>Summary</h4>
+                            <table class="table table-sm">
+                                <tr>
+                                    <td>Total Invoices:</td>
+                                    <td><span t-field="total_invoices"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Submitted to FBR:</td>
+                                    <td><span t-field="submitted_invoices"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Pending Submission:</td>
+                                    <td><span t-field="pending_invoices"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Failed Submissions:</td>
+                                    <td><span t-field="failed_invoices"/></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

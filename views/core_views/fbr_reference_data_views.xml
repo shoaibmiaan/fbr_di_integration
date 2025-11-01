@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- LIST -->
+  <record id="view_fbr_reference_data_list" model="ir.ui.view">
+    <field name="name">fbr.reference.data.view.list</field>
+    <field name="model">fbr.reference.data.view</field>
+    <field name="type">list</field>
+    <field name="arch" type="xml">
+      <list string="FBR Reference Data" create="0" edit="0">
+        <field name="reference_data_id"/>
+        <field name="name"/>
+        <field name="data_type"/>
+        <field name="value"/>
+        <field name="active"/>
+        <field name="write_date"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- FORM (read-only) -->
+  <record id="view_fbr_reference_data_form" model="ir.ui.view">
+    <field name="name">fbr.reference.data.view.form</field>
+    <field name="model">fbr.reference.data.view</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+      <form string="Reference Data" create="0" edit="0">
+        <sheet>
+          <group>
+            <field name="reference_data_id" readonly="1"/>
+            <field name="data_type" readonly="1"/>
+            <field name="name" readonly="1"/>
+            <field name="value" readonly="1"/>
+            <field name="active" readonly="1"/>
+            <field name="write_date" readonly="1"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- Header buttons (kept logic; show on error to help ops) -->
+  <record id="view_move_form_fbr_buttons" model="ir.ui.view">
+    <field name="name">account.move.form.fbr.buttons</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_fbr_validate"
+                type="object"
+                string="Validate with FBR"
+                class="oe_highlight"
+                invisible="fbr_status != 'error'"/>
+        <button name="action_fbr_submit"
+                type="object"
+                string="Submit to FBR"
+                class="oe_highlight"
+                invisible="fbr_status != 'error'"/>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- FBR tab -->
+  <record id="view_account_move_form_inherit_fbr" model="ir.ui.view">
+    <field name="name">account.move.form.inherit.fbr</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="FBR DI">
+          <group>
+            <group>
+              <field name="fbr_status" widget="statusbar"/>
+              <field name="fbr_invoice_id" readonly="1"/>
+              <field name="fbr_corr_id" readonly="1"/>
+            </group>
+            <group>
+              <field name="fbr_error_msg" widget="text" readonly="1"/>
+            </group>
+          </group>
+
+          <group modifiers='{"invisible": ["|", ["move_type","not in", ["out_invoice","out_refund"]], ["company_id","=", false]]}'>
+            <field name="di_sandbox_scenario"
+                   placeholder="Select FBR Sandbox Scenario (SN001–SN028)"
+                   options='{"no_create": true}'
+                   modifiers='{"invisible": [["state","!=","draft"]]}'/>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Invoice line FBR fields (unchanged) -->
+  <record id="view_move_line_form_inherit_fbr" model="ir.ui.view">
+    <field name="name">account.move.line.form.fbr</field>
+    <field name="model">account.move.line</field>
+    <field name="inherit_id" ref="account.view_move_line_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//group" position="inside">
+        <group string="FBR DI">
+          <field name="hs_code" readonly="1"/>
+          <field name="fbr_uom_code" readonly="1"/>
+          <field name="di_sale_type"/>
+          <field name="di_rate" placeholder="e.g. 18%"/>
+          <field name="di_uom_id" options='{"no_create": false}'/>
+          <field name="di_fed_payable"/>
+          <field name="di_extra_tax"/>
+          <field name="di_further_tax"/>
+          <field name="di_discount"/>
+          <field name="di_fixed_notified_value"/>
+          <field name="di_sales_tax_withheld_at_source"/>
+          <field name="di_sro_schedule_no"/>
+          <field name="di_sro_item_serial_no"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+
+</odoo>

@@ -1,0 +1,16 @@
+<!-- fbr_hs_code_views.xml -->
+<odoo>
+  <record id="view_fbr_hs_code_tree" model="ir.ui.view">
+    <field name="name">fbr.hs.code.tree</field>
+    <field name="model">fbr.hs.code</field>
+    <field name="arch" type="xml">
+      <!-- OLD: <tree string="HS Codes" create="0" edit="0"> -->
+      <list string="HS Codes" create="0" edit="0">
+        <field name="hs_code" string="HS Code"/>
+        <field name="description"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- search view can stay exactly as-is -->
+</odoo>

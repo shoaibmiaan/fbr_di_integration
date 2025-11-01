@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- List view -->
+  <record id="view_fbr_job_queue_list" model="ir.ui.view">
+    <field name="name">fbr.job.queue.list</field>
+    <field name="model">fbr.job.queue</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="create_date"/>
+        <field name="state"/>
+        <field name="priority"/>
+        <field name="operation"/>
+        <field name="move_id"/>
+        <field name="company_id"/>
+        <field name="retry_count"/>
+        <field name="max_retries"/>
+        <field name="next_retry"/>
+        <field name="correlation_id"/>
+        <field name="last_error"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Form view -->
+  <record id="view_fbr_job_queue_form" model="ir.ui.view">
+    <field name="name">fbr.job.queue.form</field>
+    <field name="model">fbr.job.queue</field>
+    <field name="arch" type="xml">
+      <form string="FBR Job">
+        <header>
+          <button name="action_requeue" type="object" string="Requeue" class="oe_highlight"/>
+          <button name="action_force_fail" type="object" string="Force DLQ"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="name" readonly="1"/>
+              <field name="operation" readonly="1"/>
+              <field name="move_id" readonly="1"/>
+              <field name="company_id" readonly="1"/>
+              <field name="user_id" readonly="1"/>
+              <field name="priority"/>
+              <field name="retry_count" readonly="1"/>
+              <field name="max_retries"/>
+              <field name="next_retry"/>
+              <field name="correlation_id" readonly="1"/>
+            </group>
+            <group>
+              <field name="url" readonly="1"/>
+              <field name="payload"/>
+              <field name="last_error" readonly="1"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Search view (fixed) -->
+  <record id="view_fbr_job_queue_search" model="ir.ui.view">
+    <field name="name">fbr.job.queue.search</field>
+    <field name="model">fbr.job.queue</field>
+    <field name="arch" type="xml">
+      <search string="Search Job Queue">
+        <field name="name"/>
+        <field name="state"/>
+        <field name="operation"/>
+        <field name="move_id"/>
+        <field name="company_id"/>
+
+        <!-- Filters must have unique 'name' attributes -->
+        <filter name="f_state_queued" string="Queued" domain="[('state','=','queued')]"/>
+        <filter name="f_state_running" string="Running" domain="[('state','=','running')]"/>
+        <filter name="f_state_failed" string="Failed" domain="[('state','=','failed')]"/>
+        <filter name="f_state_dlq" string="DLQ" domain="[('state','=','dlq')]"/>
+
+        <!-- Optional grouping -->
+        <group expand="0" string="Group By">
+          <filter name="g_state" string="State" context="{'group_by':'state'}"/>
+          <filter name="g_company" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <!-- Window action -->
+  <record id="action_fbr_job_queue" model="ir.actions.act_window">
+    <field name="name">Job Queue</field>
+    <field name="res_model">fbr.job.queue</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_fbr_job_queue_search"/>
+  </record>
+
+</odoo>

@@ -1,0 +1,86 @@
+<odoo>
+    <template id="report_fbr_invoice">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <div class="row">
+                        <div class="col-6">
+                            <h3>FBR INVOICE</h3>
+                            <strong>Invoice No:</strong> <span t-field="move.name"/><br/>
+                            <strong>FBR Invoice ID:</strong> <span t-field="move.fbr_invoice_id"/><br/>
+                            <strong>Date:</strong> <span t-field="move.invoice_date"/>
+                        </div>
+                        <div class="col-6 text-right">
+                            <strong>NTN:</strong> <span t-field="company.fbr_ntn"/><br/>
+                            <strong>Sales Tax Number:</strong> <span t-field="company.fbr_sales_tax_number"/><br/>
+                            <strong>Business Name:</strong> <span t-field="company.fbr_business_name"/>
+                        </div>
+                    </div>
+
+                    <hr/>
+
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <h5>Seller Information</h5>
+                            <span t-field="company.name"/><br/>
+                            <span t-field="company.street"/><br/>
+                            <span t-field="company.city"/> <span t-field="company.state_id.name"/> <span t-field="company.zip"/><br/>
+                            <span t-field="company.country_id.name"/>
+                        </div>
+                        <div class="col-6">
+                            <h5>Buyer Information</h5>
+                            <span t-field="move.partner_id.name"/><br/>
+                            <span t-field="move.partner_id.street"/><br/>
+                            <span t-field="move.partner_id.city"/> <span t-field="move.partner_id.state_id.name"/> <span t-field="move.partner_id.zip"/><br/>
+                            <span t-field="move.partner_id.country_id.name"/><br/>
+                            <strong>NTN:</strong> <span t-field="move.partner_id.fbr_ntn"/>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Item Code</th>
+                                <th>Description</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="move.invoice_line_ids" t-as="line">
+                                <td><span t-field="line.product_id.fbr_product_code"/></td>
+                                <td><span t-field="line.name"/></td>
+                                <td class="text-right"><span t-field="line.quantity"/></td>
+                                <td class="text-right"><span t-field="line.price_unit"/></td>
+                                <td class="text-right"><span t-field="line.price_subtotal"/></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4" class="text-right"><strong>Subtotal:</strong></td>
+                                <td class="text-right"><span t-field="move.amount_untaxed"/></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="text-right"><strong>Tax:</strong></td>
+                                <td class="text-right"><span t-field="move.amount_tax"/></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="text-right"><strong>Total:</strong></td>
+                                <td class="text-right"><strong><span t-field="move.amount_total"/></strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <p><strong>FBR Verification:</strong> This invoice has been successfully submitted to FBR.</p>
+                            <p><strong>Submission Date:</strong> <span t-field="move.fbr_submission_date"/></p>
+                            <p><strong>Status:</strong> <span t-field="move.fbr_submission_status"/></p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

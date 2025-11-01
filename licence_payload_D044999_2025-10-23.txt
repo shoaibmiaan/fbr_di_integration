@@ -1,0 +1,5 @@
+client=D044999
+company=Bin Khushi Private Limited
+fingerprint=327c8412ad41ca9df5d775367bc5829588c86c1121cb150144ce83babcb3d66f
+issued=2025-10-23
+expiry=2026-10-22

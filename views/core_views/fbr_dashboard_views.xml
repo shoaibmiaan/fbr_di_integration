@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- Dashboard Form -->
+  <record id="view_fbr_dashboard" model="ir.ui.view">
+    <field name="name">fbr.dashboard.form</field>
+    <field name="model">fbr.dashboard</field>
+    <field name="arch" type="xml">
+      <form string="FBR DI Dashboard" create="0" edit="0" delete="0">
+        <header>
+          <button name="action_filter_all"       type="object" string="All"/>
+          <button name="action_filter_submitted" type="object" string="Submitted"/>
+          <button name="action_filter_queued"    type="object" string="Queued"/>
+          <button name="action_filter_error"     type="object" string="Error"/>
+          <button name="action_filter_not_sent"  type="object" string="Not Sent"/>
+          <!-- keep context fields hidden but present so @depends picks them up -->
+          <field name="state_filter" class="oe_inline" invisible="1"/>
+          <field name="company_id"   class="oe_inline" invisible="1"/>
+        </header>
+
+        <sheet>
+          <div class="oe_title">
+            <h1><field name="name"/></h1>
+          </div>
+
+          <div class="oe_button_box" name="button_box">
+            <button type="object" name="action_open_submitted"
+                    class="oe_stat_button" icon="fa-check">
+              <field name="submitted_invoices_count" widget="statinfo" string="Submitted"/>
+            </button>
+            <button type="object" name="action_open_queued"
+                    class="oe_stat_button" icon="fa-clock-o">
+              <field name="queued_invoices_count" widget="statinfo" string="Queued"/>
+            </button>
+            <button type="object" name="action_open_error"
+                    class="oe_stat_button" icon="fa-exclamation-triangle">
+              <field name="error_invoices_count" widget="statinfo" string="Error"/>
+            </button>
+            <button type="object" name="action_open_not_sent"
+                    class="oe_stat_button" icon="fa-paper-plane-o">
+              <field name="not_sent_invoices_count" widget="statinfo" string="Not Sent"/>
+            </button>
+          </div>
+
+          <group>
+            <group>
+              <field name="total_invoices_count" readonly="1"/>
+              <field name="success_rate" readonly="1"/>
+              <field name="last_submission_date" readonly="1"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Dashboard Action -->
+  <record id="action_fbr_dashboard" model="ir.actions.act_window">
+    <field name="name">FBR DI Dashboard</field>
+    <field name="res_model">fbr.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="target">current</field>
+    <field name="context">{'default_state_filter':'all'}</field>
+  </record>
+
+  <!-- Menu (leave as-is if you already have this; only one should exist) -->
+  <menuitem id="menu_fbr_dashboard" name="Dashboard"
+            parent="menu_fbr_root" action="action_fbr_dashboard" sequence="5"/>
+</odoo>

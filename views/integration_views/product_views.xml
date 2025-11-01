@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- Product Template: FBR HS Code (Form Inherit) -->
+  <record id="view_product_template_form_inherit_fbr" model="ir.ui.view">
+    <field name="name">product.template.form.inherit.fbr</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_only_form_view"/>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="FBR DI">
+          <group string="Classification">
+            <!-- Always show the reference selector so users can pick it -->
+            <field name="hs_code_id"
+                   options="{'no_open': True}"
+                   placeholder="Select HS Code reference"/>
+
+            <!-- Raw HS code fallback only when no reference is set -->
+            <field name="hs_code"
+                   placeholder="NNNN.NNNN (e.g., 0101.2100)"
+                   modifiers='{"invisible": [["hs_code_id","!=",false]]}'/>
+            <!-- Default values for invoice lines -->
+            <field name="fbr_default_sale_type"/>
+            <field name="fbr_default_rate" placeholder="e.g. 18%"/>
+            <field name="fbr_default_uom_id" options="{'no_create': False}"/>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+</odoo>

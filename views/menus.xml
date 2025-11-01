@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- Root menu under Accounting/Finance -->
+  <menuitem id="menu_fbr_root"
+            name="FBR DI"
+            parent="account.menu_finance"
+            sequence="50"/>
+
+  <!-- Optional section header -->
+  <menuitem id="menu_fbr_configuration"
+            name="Configuration"
+            parent="menu_fbr_root"
+            sequence="10"/>
+
+  <!-- Dashboard (action must be defined in fbr_dashboard_views.xml) -->
+  <menuitem id="menu_fbr_dashboard"
+            name="Dashboard"
+            parent="menu_fbr_root"
+            action="action_fbr_dashboard"
+            sequence="15"/>
+
+  <!-- Submissions -->
+  <menuitem id="menu_fbr_submissions"
+            name="Submissions"
+            parent="menu_fbr_root"
+            action="action_fbr_submission"
+            sequence="20"/>
+
+  <!-- Audit Log -->
+  <menuitem id="menu_fbr_audit_log"
+            name="Audit Log"
+            parent="menu_fbr_root"
+            action="action_fbr_audit_log"
+            sequence="25"/>
+
+  <!-- Job Queue (action defined in fbr_job_queue_views.xml) -->
+  <menuitem id="menu_fbr_jobs"
+            name="Job Queue"
+            parent="menu_fbr_root"
+            action="action_fbr_job_queue"
+            sequence="30"/>
+
+  <!-- (Optional) Reference Sync wizard/action lives under FBR DI, not main menu -->
+  <menuitem id="menu_fbr_reference_sync"
+            name="Reference Sync (with Params)"
+            parent="menu_fbr_root"
+            action="action_fbr_reference_sync"
+            sequence="40"/>
+
+</odoo>

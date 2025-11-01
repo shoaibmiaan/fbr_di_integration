@@ -1,0 +1,31 @@
+<odoo>
+    <record id="view_bulk_submit_wizard_form" model="ir.ui.view">
+        <field name="name">bulk.submit.wizard.form</field>
+        <field name="model">bulk.submit.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Submit to FBR">
+                <group>
+                    <field name="company_id"/>
+                    <field name="only_posted"/>
+                    <field name="include_credit_notes"/>
+                    <field name="move_ids" domain="[('company_id','=',company_id)]" widget="many2many_tags"/>
+                </group>
+                <group string="Summary">
+                    <field name="total_selected" readonly="1"/>
+                    <field name="will_process" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bulk_submit_wizard" model="ir.actions.act_window">
+        <field name="name">Bulk Submit to FBR</field>
+        <field name="res_model">bulk.submit.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
